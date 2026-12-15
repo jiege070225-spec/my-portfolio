@@ -161,21 +161,6 @@ window.SITE_DATA = {
             ],
           },
           {
-            id: 'note-2',
-            date: '2026-12-10',
-            tag: '计划',
-            readTime: '4 分钟阅读',
-            title: '我的 90 天 AI 学习计划：少囤课，多动手',
-            excerpt: '把庞杂的 AI 知识拆成三个可执行的小阶段：用起来、连起来、做出来。',
-            content: [
-              'AI 领域每天都有 Agent、RAG、MCP、多模态等新概念，如果只刷资讯很容易迷失方向。',
-              '为了保持清晰节奏，我给自己定了三个简单直接的小阶段：',
-              '1. 先用熟（第 1 个月）：把 AI 深度融入大三日常——读文献、学编程、拆解难题，同时养成记录 Prompt 复盘的习惯。',
-              '2. 再动手（第 2 个月）：借助 AI 编程工具练习网页与 Python 实践，能够顺畅读懂代码结构、自主改功能并上线部署。',
-              '3. 做应用（第 3 个月）：调用真实的大模型 API，做出哪怕轻量但别人也能直接访问使用的 AI 小工具。',
-            ],
-          },
-          {
             id: 'note-3',
             date: '2026-12-05',
             tag: '工具',
@@ -354,21 +339,6 @@ window.SITE_DATA = {
               'Clean indie personal websites inspired me: a site does not need a wall of huge products—it can simply be an honest public log of ideas, notes, and steady iteration.',
               'So I launched this lightweight static site with three sections: About, Learning & Building, and Notes. Whenever I ship a new AI tool, it will go right on the homepage.',
               "Don't wait until everything feels perfect—sharing today's step is already meaningful progress.",
-            ],
-          },
-          {
-            id: 'note-2',
-            date: '2026-12-10',
-            tag: 'Plan',
-            readTime: '4 min read',
-            title: 'My 90-Day AI Study Plan: Less Watching, More Building',
-            excerpt: 'Breaking down fast-moving AI topics into three practical steps: use it, wire it, ship it.',
-            content: [
-              'With Agents, RAG, MCP, and multimodal models evolving every week, it is easy to feel scattered.',
-              'To stay focused, I broke my next 90 days into three simple stages:',
-              '1. Use deeply (Month 1): Bring AI into daily coursework, reading, and coding while documenting effective prompts.',
-              '2. Build hands-on (Month 2): Practice web and Python projects with AI coding assistants until I can tweak features and deploy confidently.',
-              '3. Ship an API tool (Month 3): Call a real LLM API and publish a small, genuinely useful AI tool online.',
             ],
           },
           {
