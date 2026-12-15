@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>杰哥 · 大三在读 / AI 学习者</title>
+    <meta
+      name="description"
+      content="杰哥（jiege）的个人主页，大三 AI 学习者，记录 AI 学习路线、思考笔记与实践中的小作品。"
+    />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23FF6B9D' stroke='%232D2640' stroke-width='4'/%3E%3Cpath d='M32 14L36.5 27.5L50 32L36.5 36.5L32 50L27.5 36.5L14 32L27.5 27.5Z' fill='%23FFD166' stroke='%232D2640' stroke-width='2.5' stroke-linejoin='round'/%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=JetBrains+Mono:wght@500;600&family=Noto+Sans+SC:wght@400;500;700&family=Nunito:wght@500;600;700&family=ZCOOL+KuaiLe&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./css/style.css" />
+    <script>
+      // 防止首屏闪烁：默认进入动漫清新浅色主题，支持切换二次元星空深色
+      (function () {
+        try {
+          var saved = localStorage.getItem('site-theme-anime');
+          if (saved === 'dark') {
+            document.documentElement.classList.add('dark');
+          } else {
+            document.documentElement.classList.remove('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <!-- 顶部语言切换提示条 -->
+    <div id="locale-banner" class="locale-banner" role="region" aria-label="Language suggestion">
+      <span id="banner-text"></span>
+      <button id="banner-switch" class="locale-banner__btn" type="button"></button>
+      <button id="banner-close" class="locale-banner__close" type="button" aria-label="Dismiss">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- 吸顶极简导航栏 -->
+    <header id="site-header" class="site-header" role="banner">
+      <div class="header-inner">
+        <div class="header-left">
+          <a id="brand-wordmark" class="brand-wordmark" href="#about">jiege</a>
+          <nav id="desktop-nav" class="desktop-nav" aria-label="Primary"></nav>
+        </div>
+
+        <div class="header-actions">
+          <button id="lang-toggle" class="icon-btn" type="button" aria-label="Switch language">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m5 8 6 6" />
+              <path d="m4 14 6-6 2-3" />
+              <path d="M2 5h12" />
+              <path d="M7 2h1" />
+              <path d="m22 22-5-10-5 10" />
+              <path d="M14 18h6" />
+            </svg>
+            <span id="lang-toggle-label">EN</span>
+          </button>
+
+          <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle theme"></button>
+
+          <button id="mobile-menu-btn" class="icon-btn mobile-menu-btn" type="button" aria-label="Toggle navigation" aria-expanded="false">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="4" y1="7" x2="20" y2="7" />
+              <line x1="4" y1="12" x2="20" y2="12" />
+              <line x1="4" y1="17" x2="20" y2="17" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div id="mobile-drawer" class="mobile-drawer">
+        <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile navigation"></nav>
+      </div>
+    </header>
+
+    <main>
+      <!-- 模块 1：首屏个人名片 + 关于我（复刻 idoubi.ai 左右分栏） -->
+      <section id="about" class="section section--hero">
+        <div class="container-narrow">
+          <div class="hero-grid">
+            <div class="hero-profile">
+              <div class="avatar-frame">
+                <img id="hero-avatar" class="avatar-img" src="./assets/avatar.jpg" alt="杰哥头像" />
+              </div>
+              <h1 id="hero-name" class="hero-name"></h1>
+              <p id="hero-role" class="hero-role"></p>
+              <p id="hero-motto" class="hero-motto"></p>
+              <div id="hero-socials" class="social-row"></div>
+            </div>
+
+            <div class="about-column">
+              <div class="status-pill">
+                <span class="status-dot" aria-hidden="true"></span>
+                <span id="hero-status"></span>
+              </div>
+              <h2 id="about-heading" class="about-heading"></h2>
+              <div id="about-body" class="about-body"></div>
+              <a id="about-cta" class="inline-cta" href="#notes">
+                <span id="about-cta-text"></span>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 12h14" />
+                  <path d="m12 5 7 7-7 7" />
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 模块 2：探索与作品（带状态筛选，未来可随时替换为正式 AI 作品） -->
+      <section id="projects" class="section">
+        <div class="container-narrow">
+          <div class="section-header">
+            <h2 id="projects-heading" class="section-title"></h2>
+            <p id="projects-subtitle" class="section-subtitle"></p>
+          </div>
+          <div id="projects-filters" class="filter-bar" role="tablist" aria-label="Project filters"></div>
+          <div id="projects-grid" class="projects-grid"></div>
+        </div>
+      </section>
+
+      <!-- 模块 3：学习笔记（点击即开极简文章阅读器） -->
+      <section id="notes" class="section">
+        <div class="container-narrow">
+          <div class="section-header">
+            <h2 id="notes-heading" class="section-title"></h2>
+            <p id="notes-subtitle" class="section-subtitle"></p>
+          </div>
+          <div id="notes-list" class="notes-list"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 深色压底页脚 -->
+    <footer class="site-footer" role="contentinfo">
+      <div class="footer-inner">
+        <p id="footer-motto" class="footer-motto"></p>
+        <div id="footer-grid" class="footer-grid"></div>
+
+        <div class="footer-utility">
+          <div id="footer-socials" class="footer-socials"></div>
+          <button id="footer-lang-pill" class="footer-lang-pill" type="button">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10" />
+              <line x1="2" y1="12" x2="22" y2="12" />
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+            </svg>
+            <span id="footer-lang-label">简体中文</span>
+          </button>
+        </div>
+
+        <div class="footer-bottom">
+          <span id="footer-badge" class="footer-badge"></span>
+          <span id="footer-copyright"></span>
+        </div>
+      </div>
+    </footer>
+
+    <!-- 联系我 / 微信弹窗 -->
+    <div id="contact-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="contact-modal-title" hidden>
+      <div class="modal-dialog">
+        <div class="modal-header">
+          <h3 id="contact-modal-title" class="modal-title"></h3>
+          <button class="modal-close" type="button" data-close-modal aria-label="Close">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+          </button>
+        </div>
+        <p id="contact-modal-subtitle" class="modal-subtitle"></p>
+        <div id="contact-qr-box" class="contact-qr-box"></div>
+        <div id="contact-rows"></div>
+      </div>
+    </div>
+
+    <!-- 文章阅读器 / 项目详情弹窗 -->
+    <div id="reader-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="reader-modal-title" hidden>
+      <div class="modal-dialog modal-dialog--reader">
+        <div class="modal-header">
+          <h3 id="reader-modal-title" class="modal-title"></h3>
+          <button class="modal-close" type="button" data-close-modal aria-label="Close">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+          </button>
+        </div>
+        <div id="reader-modal-meta" class="reader-meta"></div>
+        <div id="reader-modal-body" class="reader-prose"></div>
+      </div>
+    </div>
+
+    <script src="./js/data.js"></script>
+    <script src="./js/main.js"></script>
+  </body>
+</html>
