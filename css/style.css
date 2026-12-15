@@ -1,0 +1,1349 @@
+/* ============================================================
+   Anime Cartoon Theme Tokens — 樱花晴空日间版 + 二次元星空夜间版
+   ============================================================ */
+:root {
+  /* Playful Rounded Cartoon Typography */
+  --font-display: "Fredoka", "ZCOOL KuaiLe", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --font-sans: "Nunito", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Light Theme — Anime Daylight (奶油漫画纸 + 樱花粉 + 晴空蓝 + 柠檬黄) */
+  --bg: #fffbf4;
+  --bg-subtle: #fff4e6;
+  --dot-color: rgba(45, 38, 64, 0.075);
+  --card: #ffffff;
+  --card-hover: #fffdf9;
+  --muted: #f5effa;
+  --ink: #2d2640;
+  --border: #2d2640;
+  --border-soft: #dfd5ec;
+  --fg: #2d2640;
+  --fg-secondary: #4c4268;
+  --fg-muted: #6b6188;
+
+  /* Candy Anime Accents */
+  --primary: #ff6b9d;
+  --primary-hover: #ff4d8d;
+  --primary-fg: #ffffff;
+  --primary-text: #d93b75;
+  --primary-soft: #ffe4ef;
+  --primary-border: #ff8fb8;
+
+  --accent-yellow: #ffd166;
+  --accent-yellow-soft: #fff3c4;
+  --accent-sky: #38bdf8;
+  --accent-sky-soft: #e0f2fe;
+  --accent-mint: #34d399;
+  --accent-mint-soft: #d1fae5;
+  --accent-violet: #a78bfa;
+  --accent-violet-soft: #ede9fe;
+
+  /* Comic Hard Offset Shadows */
+  --shadow-sm: 2.5px 2.5px 0 var(--ink);
+  --shadow-md: 4px 4px 0 var(--ink);
+  --shadow-lg: 6px 6px 0 var(--ink);
+  --shadow-modal: 8px 8px 0 var(--ink);
+
+  --header-bg: rgba(255, 251, 244, 0.88);
+  --hero-glow-1: rgba(255, 182, 213, 0.34);
+  --hero-glow-2: rgba(125, 211, 252, 0.32);
+
+  /* Footer — Anime Twilight Night */
+  --footer-bg: #1e1938;
+  --footer-fg: #fffbf4;
+  --footer-muted: #c4bce0;
+  --footer-border: #3a3263;
+
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 18px;
+  --radius-xl: 22px;
+  --radius-2xl: 26px;
+  --transition: 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html.dark {
+  color-scheme: dark;
+  /* Dark Theme — Anime Starry Night (深靛星空 + 樱粉霓虹 + 星光黄) */
+  --bg: #16132b;
+  --bg-subtle: #1e1938;
+  --dot-color: rgba(196, 181, 253, 0.09);
+  --card: #221d3e;
+  --card-hover: #29234b;
+  --muted: #2f2854;
+  --ink: #090714;
+  --border: #554c86;
+  --border-soft: #3d3566;
+  --fg: #f8f5ff;
+  --fg-secondary: #ded8f5;
+  --fg-muted: #b0a6d4;
+
+  --primary: #ff75a8;
+  --primary-hover: #ff8fb8;
+  --primary-fg: #181226;
+  --primary-text: #ff9bc0;
+  --primary-soft: rgba(255, 117, 168, 0.16);
+  --primary-border: rgba(255, 117, 168, 0.48);
+
+  --accent-yellow: #ffd166;
+  --accent-yellow-soft: rgba(255, 209, 102, 0.16);
+  --accent-sky: #60a5fa;
+  --accent-sky-soft: rgba(96, 165, 250, 0.16);
+  --accent-mint: #34d399;
+  --accent-mint-soft: rgba(52, 211, 153, 0.16);
+  --accent-violet: #c084fc;
+  --accent-violet-soft: rgba(192, 132, 252, 0.16);
+
+  --shadow-sm: 3px 3px 0 #090714;
+  --shadow-md: 5px 5px 0 #090714;
+  --shadow-lg: 7px 7px 0 #090714;
+  --shadow-modal: 9px 9px 0 #090714;
+
+  --header-bg: rgba(22, 19, 43, 0.86);
+  --hero-glow-1: rgba(255, 117, 168, 0.18);
+  --hero-glow-2: rgba(96, 165, 250, 0.18);
+
+  --footer-bg: #100d21;
+  --footer-fg: #f8f5ff;
+  --footer-muted: #ada3d4;
+  --footer-border: #332c59;
+}
+
+/* ============================================================
+   Reset & Manga Paper Halftone Background
+   ============================================================ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(circle at 14% 12%, var(--hero-glow-1), transparent 36%),
+    radial-gradient(circle at 86% 18%, var(--hero-glow-2), transparent 38%),
+    radial-gradient(var(--dot-color) 1.35px, transparent 1.35px);
+  background-size: 100% 100%, 100% 100%, 22px 22px;
+  background-attachment: fixed;
+  color: var(--fg);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.75;
+  transition: background-color 220ms ease, color 220ms ease;
+  overflow-x: hidden;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid var(--accent-yellow);
+  outline-offset: 2px;
+}
+
+/* ============================================================
+   Top Locale Announcement Ribbon (Comic Sunshine Bar)
+   ============================================================ */
+.locale-banner {
+  background-color: var(--accent-yellow);
+  color: #2d2640;
+  border-bottom: 2.5px solid var(--border);
+  font-size: 13px;
+  font-weight: 700;
+  padding: 8px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  position: relative;
+  z-index: 60;
+}
+
+.locale-banner.is-hidden {
+  display: none;
+}
+
+.locale-banner__btn {
+  background-color: #ffffff;
+  color: #2d2640;
+  border: 2px solid #2d2640;
+  box-shadow: 2px 2px 0 #2d2640;
+  padding: 2px 11px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  transition: transform var(--transition), box-shadow var(--transition), background-color var(--transition);
+}
+
+.locale-banner__btn:hover {
+  background-color: var(--primary-soft);
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0 #2d2640;
+}
+
+.locale-banner__close {
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.78;
+  transition: opacity var(--transition), background-color var(--transition);
+}
+
+.locale-banner__close:hover {
+  opacity: 1;
+  background-color: rgba(45, 38, 64, 0.12);
+}
+
+/* ============================================================
+   Sticky Header Navigation
+   ============================================================ */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background-color: var(--header-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 2.5px solid transparent;
+  transition: border-color var(--transition), background-color var(--transition);
+}
+
+.site-header.is-scrolled {
+  border-bottom-color: var(--border);
+}
+
+.header-inner {
+  max-width: 1120px;
+  height: 68px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 44px;
+}
+
+.brand-wordmark {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: var(--fg);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: transform var(--transition), color var(--transition);
+}
+
+.brand-wordmark::before {
+  content: "✦";
+  color: var(--primary);
+  font-size: 18px;
+}
+
+.brand-wordmark:hover {
+  color: var(--primary);
+  transform: rotate(-2deg) scale(1.03);
+}
+
+.desktop-nav {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.nav-link {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--fg-secondary);
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 2px solid transparent;
+  transition: all var(--transition);
+}
+
+.nav-link:hover,
+.nav-link.is-active {
+  color: var(--fg);
+  background-color: var(--accent-yellow-soft);
+  border-color: var(--border);
+  box-shadow: 2px 2px 0 var(--ink);
+  transform: translate(-1px, -1px);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.icon-btn {
+  height: 38px;
+  min-width: 38px;
+  padding: 0 12px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--fg);
+  background-color: var(--card);
+  border: 2px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition), box-shadow var(--transition), background-color var(--transition);
+}
+
+.icon-btn:hover {
+  background-color: var(--primary-soft);
+  transform: translate(-1px, -1px);
+  box-shadow: 3.5px 3.5px 0 var(--ink);
+}
+
+.icon-btn:active {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0 var(--ink);
+}
+
+.mobile-menu-btn {
+  display: none;
+}
+
+.mobile-drawer {
+  display: none;
+  border-bottom: 2.5px solid var(--border);
+  background-color: var(--card);
+  padding: 14px 24px 20px;
+}
+
+.mobile-drawer.is-open {
+  display: block;
+}
+
+.mobile-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mobile-nav .nav-link {
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-size: 15px;
+}
+
+/* ============================================================
+   Section Containers & Cartoon Headings
+   ============================================================ */
+.section {
+  padding: 72px 24px;
+}
+
+.section--hero {
+  padding-top: 64px;
+  padding-bottom: 76px;
+}
+
+.container-narrow {
+  max-width: 1024px;
+  margin: 0 auto;
+}
+
+.section-header {
+  text-align: center;
+  max-width: 640px;
+  margin: 0 auto 40px;
+}
+
+.section-title {
+  margin: 0 0 14px;
+  font-family: var(--font-display);
+  font-size: clamp(32px, 4.6vw, 44px);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1.25;
+  color: var(--fg);
+  display: inline-block;
+  position: relative;
+  z-index: 1;
+}
+
+/* Playful Anime Marker Highlight Behind Section Titles */
+.section-title::after {
+  content: "";
+  position: absolute;
+  left: -8px;
+  right: -8px;
+  bottom: 3px;
+  height: 12px;
+  background-color: var(--accent-yellow);
+  opacity: 0.62;
+  border-radius: 999px;
+  z-index: -1;
+}
+
+html.dark .section-title::after {
+  background-color: var(--primary);
+  opacity: 0.36;
+}
+
+.section-subtitle {
+  margin: 0;
+  font-size: 15.5px;
+  font-weight: 600;
+  color: var(--fg-muted);
+  line-height: 1.7;
+}
+
+/* ============================================================
+   Hero + About Me Two-Column Split (Anime Character Card + Story Box)
+   ============================================================ */
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 320px) 1fr;
+  gap: 44px;
+  align-items: center;
+}
+
+.hero-profile {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.avatar-frame {
+  width: 162px;
+  height: 196px;
+  border-radius: 26px;
+  overflow: hidden;
+  border: 3px solid var(--border);
+  box-shadow: var(--shadow-lg);
+  background-color: var(--accent-sky-soft);
+  margin-bottom: 24px;
+  transform: rotate(-1.5deg);
+  transition: transform 260ms cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow var(--transition);
+}
+
+.avatar-frame:hover {
+  transform: rotate(1.5deg) translateY(-4px);
+  box-shadow: 8px 8px 0 var(--ink);
+}
+
+.avatar-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 50%;
+}
+
+.hero-name {
+  margin: 0 0 8px;
+  font-family: var(--font-display);
+  font-size: clamp(36px, 4.4vw, 46px);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1.15;
+}
+
+.hero-role {
+  margin: 0 0 14px;
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background-color: var(--accent-sky-soft);
+  border: 2px solid var(--border);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--fg);
+}
+
+.hero-motto {
+  margin: 0 0 22px;
+  font-size: 16.5px;
+  font-weight: 600;
+  line-height: 1.7;
+  color: var(--fg-secondary);
+}
+
+.social-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.social-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 14px;
+  background-color: var(--card);
+  border: 2.5px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  color: var(--fg);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform var(--transition), box-shadow var(--transition), background-color var(--transition), color var(--transition);
+}
+
+.social-btn:hover {
+  transform: translate(-2px, -2px) rotate(-4deg);
+  box-shadow: 4px 4px 0 var(--ink);
+  background-color: var(--primary);
+  color: var(--primary-fg);
+}
+
+.social-btn:nth-child(2):hover {
+  background-color: var(--accent-yellow);
+  color: #2d2640;
+}
+
+.social-btn:nth-child(3):hover {
+  background-color: var(--accent-sky);
+  color: #16132b;
+}
+
+.social-btn:nth-child(4):hover {
+  background-color: var(--accent-violet);
+  color: #ffffff;
+}
+
+.social-btn:nth-child(5):hover {
+  background-color: var(--accent-mint);
+  color: #16132b;
+}
+
+/* Right Column: Comic Story Panel */
+.about-column {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  background-color: var(--card);
+  border: 2.5px solid var(--border);
+  border-radius: var(--radius-2xl);
+  padding: 34px 36px;
+  box-shadow: var(--shadow-lg);
+  position: relative;
+}
+
+.about-column::after {
+  content: "★";
+  position: absolute;
+  top: 20px;
+  right: 24px;
+  font-size: 22px;
+  color: var(--accent-yellow);
+  text-shadow: 2px 2px 0 var(--ink);
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background-color: var(--primary-soft);
+  border: 2px solid var(--border);
+  box-shadow: 2px 2px 0 var(--ink);
+  color: var(--primary-text);
+  font-size: 12.5px;
+  font-weight: 700;
+  margin-bottom: 18px;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background-color: var(--primary);
+  border: 1.5px solid var(--border);
+}
+
+.about-heading {
+  margin: 0 0 18px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-display);
+  font-size: clamp(28px, 3.2vw, 34px);
+  font-weight: 700;
+}
+
+.about-heading::before {
+  content: "";
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+  background-color: var(--accent-yellow);
+  border: 2px solid var(--border);
+  transform: rotate(12deg);
+}
+
+.about-body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.about-body p {
+  margin: 0;
+  font-size: 15.5px;
+  line-height: 1.85;
+  color: var(--fg-secondary);
+}
+
+.inline-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 18px;
+  border-radius: 999px;
+  background-color: var(--primary);
+  color: var(--primary-fg);
+  border: 2.5px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  font-size: 14px;
+  font-weight: 700;
+  transition: transform var(--transition), box-shadow var(--transition), background-color var(--transition);
+}
+
+.inline-cta:hover {
+  background-color: var(--primary-hover);
+  transform: translate(-2px, -2px);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+.inline-cta:active {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0 var(--ink);
+}
+
+/* ============================================================
+   Learning & Building Cards (Neo-Comic Bento Grid)
+   ============================================================ */
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 32px;
+}
+
+.filter-pill {
+  padding: 8px 18px;
+  border-radius: 999px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--fg);
+  background-color: var(--card);
+  border: 2.5px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition), box-shadow var(--transition), background-color var(--transition);
+}
+
+.filter-pill:hover {
+  background-color: var(--accent-yellow-soft);
+  transform: translate(-1px, -1px);
+  box-shadow: 3.5px 3.5px 0 var(--ink);
+}
+
+.filter-pill.is-active {
+  background-color: var(--primary);
+  color: var(--primary-fg);
+  transform: translate(-1px, -1px);
+  box-shadow: 3.5px 3.5px 0 var(--ink);
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.project-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 24px;
+  border-radius: var(--radius-xl);
+  background-color: var(--card);
+  border: 2.5px solid var(--border);
+  box-shadow: var(--shadow-md);
+  text-align: left;
+  transition: transform var(--transition), box-shadow var(--transition), background-color var(--transition);
+}
+
+.project-card:hover {
+  transform: translate(-3px, -3px);
+  background-color: var(--card-hover);
+  box-shadow: var(--shadow-lg);
+}
+
+.project-card:active {
+  transform: translate(1px, 1px);
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+.project-card__top {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.project-icon {
+  width: 50px;
+  height: 50px;
+  flex-shrink: 0;
+  border-radius: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 2.5px solid var(--border);
+  box-shadow: 2.5px 2.5px 0 var(--ink);
+  color: #2d2640;
+}
+
+.project-icon--amber {
+  background-color: var(--accent-yellow);
+}
+
+.project-icon--blue {
+  background-color: var(--accent-sky);
+}
+
+.project-icon--emerald {
+  background-color: var(--accent-mint);
+}
+
+.project-icon--violet {
+  background-color: var(--accent-violet);
+  color: #ffffff;
+}
+
+.project-card__heading-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.project-card__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--fg);
+  transition: color var(--transition);
+}
+
+.project-card:hover .project-card__title {
+  color: var(--primary-text);
+}
+
+.status-badge {
+  flex-shrink: 0;
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 2px solid var(--border);
+  color: var(--fg);
+  background-color: var(--accent-sky-soft);
+}
+
+.status-badge--done {
+  background-color: var(--accent-yellow);
+  color: #2d2640;
+}
+
+.project-card__summary {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--fg-muted);
+}
+
+.project-card__tags {
+  margin-top: auto;
+  padding-top: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tag-chip {
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background-color: var(--muted);
+  border: 1.5px solid var(--border-soft);
+  color: var(--fg-secondary);
+}
+
+.empty-state {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 40px 20px;
+  color: var(--fg-muted);
+  font-weight: 700;
+  background-color: var(--card);
+  border: 2.5px dashed var(--border);
+  border-radius: var(--radius-xl);
+}
+
+/* ============================================================
+   Learning Notes / Manga Notebook Cards
+   ============================================================ */
+.notes-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+.note-item {
+  width: 100%;
+  text-align: left;
+  padding: 26px 28px;
+  border-radius: var(--radius-xl);
+  background-color: var(--card);
+  border: 2.5px solid var(--border);
+  box-shadow: var(--shadow-md);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: transform var(--transition), box-shadow var(--transition), background-color var(--transition);
+}
+
+.note-item:hover {
+  transform: translate(-3px, -3px);
+  background-color: var(--card-hover);
+  box-shadow: var(--shadow-lg);
+}
+
+.note-item:active {
+  transform: translate(1px, 1px);
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+.note-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--fg-muted);
+}
+
+.note-date {
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+.note-tag {
+  padding: 2px 11px;
+  border-radius: 999px;
+  background-color: var(--primary-soft);
+  border: 1.5px solid var(--border);
+  color: var(--primary-text);
+  font-weight: 700;
+  font-size: 11.5px;
+}
+
+.note-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(20px, 2.3vw, 24px);
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--fg);
+  transition: color var(--transition);
+}
+
+.note-item:hover .note-title {
+  color: var(--primary-text);
+}
+
+.note-excerpt {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.75;
+  color: var(--fg-muted);
+}
+
+.note-readmore {
+  margin-top: 4px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--primary-text);
+}
+
+/* ============================================================
+   Footer (Anime Starry Night Indigo Anchor)
+   ============================================================ */
+.site-footer {
+  background-color: var(--footer-bg);
+  background-image: radial-gradient(rgba(255, 209, 102, 0.14) 1.2px, transparent 1.2px);
+  background-size: 28px 28px;
+  color: var(--footer-fg);
+  border-top: 3px solid var(--border);
+  margin-top: 44px;
+}
+
+.footer-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 64px 24px 32px;
+}
+
+.footer-motto {
+  margin: 0 0 44px;
+  max-width: 680px;
+  font-family: var(--font-display);
+  font-size: clamp(24px, 3.6vw, 34px);
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--accent-yellow);
+  text-shadow: 3px 3px 0 #090714;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px;
+  margin-bottom: 44px;
+}
+
+.footer-col-title {
+  margin: 0 0 14px;
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--footer-fg);
+}
+
+.footer-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.footer-links a {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--footer-muted);
+  transition: color var(--transition);
+}
+
+.footer-links a:hover {
+  color: var(--accent-yellow);
+}
+
+.footer-utility {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding-bottom: 24px;
+  border-bottom: 2px dashed var(--footer-border);
+}
+
+.footer-socials {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.footer-social-link {
+  color: var(--footer-fg);
+  background-color: rgba(255, 255, 255, 0.08);
+  border: 2px solid var(--footer-border);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  transition: transform var(--transition), background-color var(--transition), border-color var(--transition);
+}
+
+.footer-social-link:hover {
+  background-color: var(--primary);
+  border-color: #ffffff;
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+.footer-lang-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 16px;
+  border-radius: 999px;
+  border: 2px solid var(--footer-border);
+  background-color: rgba(255, 255, 255, 0.08);
+  color: var(--footer-fg);
+  font-size: 13px;
+  font-weight: 700;
+  transition: border-color var(--transition), background-color var(--transition);
+}
+
+.footer-lang-pill:hover {
+  border-color: var(--accent-yellow);
+  background-color: rgba(255, 209, 102, 0.14);
+}
+
+.footer-bottom {
+  padding-top: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--footer-muted);
+}
+
+.footer-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 16px;
+  border-radius: 999px;
+  border: 2px solid var(--footer-border);
+  background-color: rgba(255, 107, 157, 0.16);
+  color: #ffe4ef;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+/* ============================================================
+   Modals (Comic Pop-up Dialogs)
+   ============================================================ */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background-color: rgba(22, 19, 43, 0.62);
+  backdrop-filter: blur(5px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 180ms ease;
+}
+
+.modal-backdrop.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.modal-dialog {
+  width: 100%;
+  max-width: 470px;
+  max-height: 86vh;
+  overflow-y: auto;
+  background-color: var(--card);
+  border: 3px solid var(--border);
+  border-radius: var(--radius-2xl);
+  padding: 28px;
+  box-shadow: var(--shadow-modal);
+  transform: translateY(12px) scale(0.96);
+  transition: transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.modal-dialog--reader {
+  max-width: 720px;
+  padding: 36px;
+}
+
+.modal-backdrop.is-open .modal-dialog {
+  transform: translateY(0) scale(1);
+}
+
+.modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.modal-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.modal-close {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  background-color: var(--bg-subtle);
+  border: 2px solid var(--border);
+  box-shadow: 2px 2px 0 var(--ink);
+  color: var(--fg);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform var(--transition), background-color var(--transition);
+}
+
+.modal-close:hover {
+  background-color: var(--primary-soft);
+  transform: translate(-1px, -1px);
+}
+
+.modal-subtitle {
+  margin: 0 0 20px;
+  font-size: 14.5px;
+  color: var(--fg-muted);
+  line-height: 1.7;
+}
+
+.contact-qr-box {
+  border-radius: var(--radius-xl);
+  border: 2.5px dashed var(--border);
+  background-color: var(--bg-subtle);
+  padding: 24px 18px;
+  text-align: center;
+  margin-bottom: 18px;
+}
+
+.contact-qr-box img {
+  width: 180px;
+  height: 180px;
+  margin: 0 auto;
+  border-radius: 12px;
+  object-fit: contain;
+}
+
+.contact-qr-placeholder {
+  color: var(--fg-muted);
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.65;
+}
+
+.contact-qr-placeholder svg {
+  margin: 0 auto 10px;
+  color: var(--primary);
+}
+
+.contact-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  background-color: var(--bg-subtle);
+  border: 2px solid var(--border);
+  margin-bottom: 10px;
+}
+
+.contact-row__label {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--fg-muted);
+  display: block;
+}
+
+.contact-row__value {
+  font-family: var(--font-mono);
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--fg);
+  word-break: break-all;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border-radius: 999px;
+  background-color: var(--primary);
+  color: var(--primary-fg);
+  border: 2.5px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  font-size: 14px;
+  font-weight: 700;
+  transition: transform var(--transition), box-shadow var(--transition), background-color var(--transition);
+}
+
+.btn-primary:hover {
+  background-color: var(--primary-hover);
+  transform: translate(-2px, -2px);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+.btn-subtle {
+  padding: 6px 14px;
+  border-radius: 999px;
+  background-color: var(--accent-yellow);
+  color: #2d2640;
+  border: 2px solid var(--border);
+  box-shadow: 2px 2px 0 var(--ink);
+  font-size: 12.5px;
+  font-weight: 700;
+  flex-shrink: 0;
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.btn-subtle:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+/* Reader Article Prose */
+.reader-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--fg-muted);
+  padding-bottom: 18px;
+  margin-bottom: 24px;
+  border-bottom: 2px dashed var(--border-soft);
+}
+
+.reader-prose {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.reader-prose p {
+  margin: 0;
+  font-size: 15.5px;
+  line-height: 1.9;
+  color: var(--fg-secondary);
+}
+
+.project-detail-tip {
+  margin-top: 18px;
+  padding: 12px 16px;
+  border-radius: var(--radius-md);
+  background-color: var(--accent-yellow-soft);
+  border: 2px solid var(--border);
+  color: var(--fg);
+  font-size: 13.5px;
+  font-weight: 700;
+}
+
+/* ============================================================
+   Responsive Breakpoints
+   ============================================================ */
+@media (max-width: 900px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .hero-profile {
+    align-items: center;
+    text-align: center;
+  }
+
+  .social-row {
+    justify-content: center;
+  }
+
+  .projects-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .desktop-nav {
+    display: none;
+  }
+
+  .mobile-menu-btn {
+    display: inline-flex;
+  }
+
+  .header-inner {
+    padding: 0 18px;
+  }
+
+  .section {
+    padding: 52px 18px;
+  }
+
+  .section--hero {
+    padding-top: 40px;
+  }
+
+  .about-column {
+    padding: 26px 22px;
+  }
+
+  .footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .modal-dialog--reader {
+    padding: 24px 20px;
+  }
+}
