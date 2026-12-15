@@ -406,14 +406,26 @@
     `;
 
     let actionHtml = '';
-    if (item.url && item.url.startsWith('http')) {
-      actionHtml = `
-        <div style="margin-top: 22px;">
-          <a class="btn-primary" href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">
-            ${escapeHtml(t.openLink)} ${ICONS.external}
-          </a>
-        </div>
-      `;
+    const hasDemo = item.url && item.url.startsWith('http');
+    const hasRepo = item.repoUrl && item.repoUrl.startsWith('http');
+    if (hasDemo || hasRepo) {
+      const buttons = [];
+      if (hasDemo) {
+        const primaryLabel = hasRepo ? t.openLink : t.visitRepo || t.openLink;
+        buttons.push(
+          `<a class="btn-primary" href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(
+            primaryLabel
+          )} ${ICONS.external}</a>`
+        );
+      }
+      if (hasRepo) {
+        buttons.push(
+          `<a class="btn-secondary" href="${escapeHtml(item.repoUrl)}" target="_blank" rel="noopener noreferrer">${ICONS.github} ${escapeHtml(
+            t.sourceLink || 'GitHub'
+          )}</a>`
+        );
+      }
+      actionHtml = `<div class="modal-actions">${buttons.join('')}</div>`;
     } else if (!item.url) {
       actionHtml = `<div class="project-detail-tip">${escapeHtml(t.inProgressTip)}</div>`;
     }
